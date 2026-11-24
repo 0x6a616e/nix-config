@@ -4,6 +4,28 @@
             hostname = config.networking.hostName;
             deviceSettings = {
                 desktop = {
+                    idle = {
+                        behavior_order = [ "lock" "screen-off" "sleep" ];
+                        pre_action_fade_seconds = 0;
+                        behavior = {
+                            "sleep" = {
+                                action = "command";
+                                command = "systemctl sleep";
+                                enabled = true;
+                                timeout = 3600.0;
+                            };
+                            lock = {
+                                action = "lock";
+                                enabled = true;
+                                timeout = 600.0;
+                            };
+                            screen-off = {
+                                action = "screen_off";
+                                enabled = true;
+                                timeout = 660.0;
+                            };
+                        };
+                    };
                     lockscreen.monitors = [ "DP-1" ];
                     lockscreen_widgets = {
                         enabled = true;
@@ -94,6 +116,28 @@
                     };
                 };
                 laptop = {
+                    idle = {
+                        behavior_order = [ "lock" "screen-off" "sleep" ];
+                        pre_action_fade_seconds = 0;
+                        behavior = {
+                            "sleep" = {
+                                action = "command";
+                                command = "systemctl sleep";
+                                enabled = true;
+                                timeout = 3600.0;
+                            };
+                            lock = {
+                                action = "lock";
+                                enabled = true;
+                                timeout = 600.0;
+                            };
+                            screen-off = {
+                                action = "screen_off";
+                                enabled = true;
+                                timeout = 660.0;
+                            };
+                        };
+                    };
                     lockscreen.monitors = [ "eDP-1" ];
                     lockscreen_widgets = {
                         enabled = true;
@@ -157,6 +201,22 @@
                     };
                 };
                 server = {
+                    idle = {
+                        behavior_order = [ "lock" "screen-off" ];
+                        pre_action_fade_seconds = 0;
+                        behavior = {
+                            lock = {
+                                action = "lock";
+                                enabled = true;
+                                timeout = 600.0;
+                            };
+                            screen-off = {
+                                action = "screen_off";
+                                enabled = true;
+                                timeout = 660.0;
+                            };
+                        };
+                    };
                     lockscreen.monitors = [ "HDMI-A-1" ];
                     lockscreen_widgets = {
                         enabled = true;
@@ -278,28 +338,6 @@
                         enabled = false;
                         schema_version = 2;
                         widget_order = [];
-                    };
-                    idle = {
-                        behavior_order = [ "lock" "screen-off" "sleep" ];
-                        pre_action_fade_seconds = 0;
-                        behavior = {
-                            "sleep" = {
-                                action = "command";
-                                command = "systemctl sleep";
-                                enabled = true;
-                                timeout = 3600.0;
-                            };
-                            lock = {
-                                action = "lock";
-                                enabled = true;
-                                timeout = 600.0;
-                            };
-                            screen-off = {
-                                action = "screen_off";
-                                enabled = true;
-                                timeout = 660.0;
-                            };
-                        };
                     };
                     lockscreen = {
                         blur_intensity = 0.0;

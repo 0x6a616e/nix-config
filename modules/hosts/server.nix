@@ -201,7 +201,12 @@
             };
         };
         system.stateVersion = "25.05";
-        systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+        systemd.sleep.settings.Sleep = {
+            AllowSuspend = "no";
+            AllowHibernation = "no";
+            AllowHybridSleep = "no";
+            AllowSuspendThenHibernate = "no";
+        };
         time.timeZone = "America/Monterrey";
         users = {
             mutableUsers = false;
