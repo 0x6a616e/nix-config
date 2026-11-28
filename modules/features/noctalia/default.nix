@@ -312,10 +312,7 @@
                     };
                     bar = {
                         default = {
-                            capsule = true;
-                            capsule_border = "surface";
-                            capsule_fill = "surface";
-                            capsule_foreground = "primary";
+                            capsule = false;
                             end = [ "tray" "notifications" "network" "bluetooth" "volume" "brightness" "battery" "caffeine" "session" ];
                             margin_ends = 0;
                             radius = 0;
