@@ -10,6 +10,7 @@
             pass
             resources
             showtime
+            veracrypt
             vlc
             wl-clipboard
         ];
