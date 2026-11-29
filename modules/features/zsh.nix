@@ -20,6 +20,7 @@
             ];
             zshAliases = {
                 cp = "cp -i";
+                cpv = "rsync -ah --info=progress2";
                 grep = "grep --color=auto";
                 ls = "ls -lah --color=always --group-directories-first";
                 mkdir = "mkdir -p";
