@@ -1,6 +1,7 @@
 {
     flake.nixosModules.shared = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
+            adwaita-icon-theme
             devenv
             discord
             firefox
