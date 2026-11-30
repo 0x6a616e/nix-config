@@ -146,6 +146,7 @@
         };
         services = {
             displayManager.ly.enable = true;
+            gvfs.enable = true;
             kanata = {
                 enable = true;
                 keyboards."main" = {

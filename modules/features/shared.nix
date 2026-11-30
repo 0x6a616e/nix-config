@@ -6,7 +6,6 @@
             discord
             firefox
             gnome-text-editor
-            gnome.gvfs
             loupe
             nautilus
             papers
