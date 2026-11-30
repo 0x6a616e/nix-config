@@ -4,6 +4,7 @@
             devenv
             discord
             firefox
+            gnome-text-editor
             loupe
             nautilus
             papers
