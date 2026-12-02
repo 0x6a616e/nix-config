@@ -217,23 +217,23 @@
                             };
                         };
                     };
-                    lockscreen.monitors = [ "HDMI-A-1" ];
+                    lockscreen.monitors = [ "DP-1" ];
                     lockscreen_widgets = {
                         enabled = true;
                         schema_version = 2;
-                        widget_order = [ "lockscreen-login-box@HDMI-A-1" "lockscreen-widget-0000000000000001" ];
+                        widget_order = [ "lockscreen-login-box@DP-1" "lockscreen-widget-0000000000000001" ];
                         grid = {
                             cell_size = 16;
                             major_interval = 4;
                             visible = true;
                         };
                         widget = {
-                            "lockscreen-login-box@HDMI-A-1" = {
+                            "lockscreen-login-box@DP-1" = {
                                 box_height = 128.0;
                                 box_width = 768.0;
                                 cx = 640.0;
                                 cy = 784.0;
-                                output = "HDMI-A-1";
+                                output = "DP-1";
                                 placement_height = 1440.0;
                                 placement_width = 2560.0;
                                 rotation = 0.0;
@@ -260,7 +260,7 @@
                                 box_width = 768.0;
                                 cx = 640.0;
                                 cy = 656.0;
-                                output = "HDMI-A-1";
+                                output = "DP-1";
                                 placement_height = 1440.0;
                                 placement_width = 2560.0;
                                 rotation = 0.0;
