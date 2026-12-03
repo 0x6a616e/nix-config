@@ -29,11 +29,9 @@
                 rm = "rm -I --preserve-root";
             };
             zshenv.content = /* bash */ ''
-                if [[ ! -o login ]]; then
-                    export EDITOR="nvim"
-                    export ZVM_LINE_INIT_MODE="n"
-                    export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
-                fi
+                export EDITOR="nvim"
+                export ZVM_LINE_INIT_MODE="n"
+                export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
             '';
             zshrc.content = /* bash */ ''
                 autoload -U compinit && compinit
