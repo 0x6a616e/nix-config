@@ -46,7 +46,7 @@
                     setopt "$opt"
                 done
                 unset opt set_opts
-                PS1="%B%T%b %F{cyan}%0~%f"$'\n'"%F{cyan}~>%f ";
+                PS1="%m %0~ "$'\n'"~> ";
                 source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
                 source <(${lib.getExe pkgs.fzf} --zsh)
                 eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"
