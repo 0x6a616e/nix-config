@@ -20,7 +20,7 @@
                 };
                 laptop = {
                     output = {
-                        DP-1 = {
+                        eDP-1 = {
                             focus_at_startup = true;
                             mode = "1920x1080@60.020000";
                             position = [ 0 0 ];
