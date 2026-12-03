@@ -62,7 +62,7 @@
                         set -g mouse on
                         set -g status-justify left
                         set -g status-keys vi
-                        set -g status-left "#[fg=yellow][#S] "
+                        set -g status-left "#[fg=yellow][#h/#S] "
                         set -g status-left-length 50
                         set -g status-position bottom
                         set -g status-right ""
