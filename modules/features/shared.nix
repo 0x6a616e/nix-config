@@ -11,6 +11,7 @@
             papers
             pass
             resources
+            rom
             showtime
             vlc
             wl-clipboard
