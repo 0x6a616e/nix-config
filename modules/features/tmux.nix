@@ -28,7 +28,7 @@
                                 SESSION="$(tmux ls -F '#{session_name}' -O 'activity' | fzf --prompt="Session > " --print-query | tail -n 1)"
                                 if [[ -n "$SESSION" ]]; then
                                     tmux new -d -s "$SESSION" 2> /dev/null
-                                    tmux switch -t "$SESSION"
+                                    tmux switch-client -t "$SESSION"
                                 fi
                             '';
                         };
@@ -48,7 +48,7 @@
                                 PROJECT=$(fd -t d -d 1 -C "$PROJECT_FOLDER" --format "{.}" | fzf --prompt="Project > ")
                                 if [[ -n "$PROJECT" ]]; then
                                     tmux new -d -s "$PROJECT" -c "$PROJECT_FOLDER$PROJECT/" 2> /dev/null
-                                    tmux switch -t "$PROJECT"
+                                    tmux switch-client -t "$PROJECT"
                                 fi
                             '';
                         };
