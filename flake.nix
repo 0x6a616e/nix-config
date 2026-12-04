@@ -1,7 +1,7 @@
 {
     description = "Nixos config flake";
     inputs = {
-        nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
         disko.url = "github:nix-community/disko/latest";
         flake-parts.url = "github:hercules-ci/flake-parts";
         import-tree.url = "github:vic/import-tree";

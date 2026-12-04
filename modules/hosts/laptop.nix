@@ -21,7 +21,6 @@
                 availableKernelModules = [ "nvme" "ehci_pci" "xhci_pci_renesas" "xhci_pci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
                 kernelModules = [ ];
                 systemd = {
-                    enable = true;
                     initrdBin = [ pkgs.parted ];
                     services.partprobe-gpt = {
                         description = "partprobe the luks-crypted device";
