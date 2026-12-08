@@ -5,14 +5,9 @@
             inputs.disko.nixosModules.disko
             inputs.sops-nix.nixosModules.sops
         ] ++ (with self.nixosModules; [
-                fonts
                 git
-                kitty
-                noctalia
                 neovim
-                shared
                 tmux
-                umbriel
                 zsh
             ]);
         boot = {
@@ -71,15 +66,12 @@
                                     mountpoint = "/nix";
                                 };
                             };
-                            mountpoint = "/partition-root";
                         };
                     };
                 };
             };
         };
         hardware = {
-            amdgpu.opencl.enable = true;
-            bluetooth.enable = true;
             cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
             graphics = {
                 enable = true;
@@ -123,39 +115,6 @@
             '';
         };
         services = {
-            displayManager.ly.enable = true;
-            gvfs.enable = true;
-            kanata = {
-                enable = true;
-                keyboards."main" = {
-                    extraDefCfg = "process-unmapped-keys yes";
-                    config = ''
-                        (defsrc
-                            caps a s d f j k l ; esc menu
-                        )
-
-                        (defvar
-                            tap-time 200
-                            hold-time 250
-                        )
-
-                        (defalias
-                            a (tap-hold $tap-time $hold-time a lmet)
-                            s (tap-hold $tap-time $hold-time s lalt)
-                            d (tap-hold $tap-time $hold-time d lsft)
-                            f (tap-hold $tap-time $hold-time f lctl)
-                            j (tap-hold $tap-time $hold-time j lctl)
-                            k (tap-hold $tap-time $hold-time k lsft)
-                            l (tap-hold $tap-time $hold-time l lalt)
-                            ; (tap-hold $tap-time $hold-time ; lmet)
-                        )
-
-                        (deflayer hrm
-                            esc @a @s @d @f @j @k @l @; grv prtsc
-                        )
-                    '';
-                };
-            };
             openssh = {
                 enable = true;
                 openFirewall = true;
@@ -167,29 +126,11 @@
                     PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
                 };
             };
-            pipewire = {
-                enable = true;
-                alsa = {
-                    enable = true;
-                    support32Bit = true;
-                };
-                pulse.enable = true;
-            };
-            power-profiles-daemon.enable = true;
             tailscale = {
                 enable = true;
                 authKeyFile = config.sops.secrets."tailscale/authKey".path;
             };
             udisks2.enable = true;
-            upower.enable = true;
-            xserver = {
-                enable = true;
-                videoDrivers = [ "amdgpu" ];
-                xkb = {
-                    layout = "us";
-                    variant = "";
-                };
-            };
         };
         sops = {
             defaultSopsFile = ../../secrets/secrets.yaml;
