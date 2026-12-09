@@ -74,20 +74,6 @@
                 enable32Bit = true;
             };
         };
-        i18n = {
-            defaultLocale = "en_US.UTF-8";
-            extraLocaleSettings = {
-                LC_ADDRESS = "es_MX.UTF-8";
-                LC_IDENTIFICATION = "es_MX.UTF-8";
-                LC_MEASUREMENT = "es_MX.UTF-8";
-                LC_MONETARY = "es_MX.UTF-8";
-                LC_NAME = "es_MX.UTF-8";
-                LC_NUMERIC = "es_MX.UTF-8";
-                LC_PAPER = "es_MX.UTF-8";
-                LC_TELEPHONE = "es_MX.UTF-8";
-                LC_TIME = "es_MX.UTF-8";
-            };
-        };
         networking = {
             hostName = "server";
             hostId = "7e031ea3";
@@ -126,7 +112,6 @@
                 enable = true;
                 authKeyFile = config.sops.secrets."tailscale/authKey".path;
             };
-            udisks2.enable = true;
         };
         sops = {
             defaultSopsFile = ../../secrets/secrets.yaml;
@@ -138,14 +123,12 @@
                 "users/jan/password".neededForUsers = true;
             };
         };
-        system.stateVersion = "25.05";
         systemd.sleep.settings.Sleep = {
             AllowSuspend = "no";
             AllowHibernation = "no";
             AllowHybridSleep = "no";
             AllowSuspendThenHibernate = "no";
         };
-        time.timeZone = "America/Monterrey";
         users = {
             mutableUsers = false;
             users.jan = {
