@@ -1,6 +1,6 @@
 { inputs, moduleWithSystem, ... }: {
     flake.nixosModules.umbriel = moduleWithSystem(
-        { self', ... }: { config, pkgs, ... }: let
+        { self', ... }: { config, ... }: let
             hostname = config.networking.hostName;
             deviceSettings = {
                 desktop = {
@@ -41,9 +41,6 @@
         in {
             imports = [
                 inputs.umbriel.nixosModules.default
-            ];
-            environment.systemPackages = [
-                pkgs.rose-pine-cursor
             ];
             programs.umbriel = {
                 enable = true;

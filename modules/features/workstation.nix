@@ -16,6 +16,7 @@
             papers
             pass
             resources
+            rose-pine-cursor
             showtime
             vlc
             wl-clipboard
