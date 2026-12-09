@@ -7,7 +7,6 @@
             zsh
         ];
         environment.systemPackages = with pkgs; [
-            devenv
             rom
         ];
         i18n = {
