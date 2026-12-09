@@ -3,6 +3,7 @@
         imports = with self.nixosModules; [
             fonts
             kitty
+            luciole
             noctalia
             umbriel
         ];
@@ -12,7 +13,6 @@
             firefox
             gnome-text-editor
             loupe
-            nautilus
             papers
             pass
             resources

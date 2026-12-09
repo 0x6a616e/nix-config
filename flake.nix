@@ -5,6 +5,7 @@
         disko.url = "github:nix-community/disko/latest";
         flake-parts.url = "github:hercules-ci/flake-parts";
         import-tree.url = "github:vic/import-tree";
+        luciole.url = "github:noctalia-dev/luciole";
         noctalia.url = "github:noctalia-dev/noctalia";
         nvf.url = "github:NotAShelf/nvf";
         sops-nix.url = "github:Mic92/sops-nix";
