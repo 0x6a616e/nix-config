@@ -4,17 +4,9 @@
             (modulesPath + "/installer/scan/not-detected.nix")
             inputs.disko.nixosModules.disko
             inputs.sops-nix.nixosModules.sops
-        ] ++ (with self.nixosModules; [
-                fonts
-                git
-                kitty
-                noctalia
-                neovim
-                shared
-                tmux
-                umbriel
-                zsh
-            ]);
+            self.nixosModules.base
+            self.nixosModules.workstation
+        ];
         boot = {
             extraModulePackages = [ ];
             initrd = {
