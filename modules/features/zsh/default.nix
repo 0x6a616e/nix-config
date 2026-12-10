@@ -27,7 +27,7 @@
                 rm = "rm -I --preserve-root";
                 rsync = "rsync -achPvz --info=progress2";
                 t = "tmux new -As main";
-                tt = "ssh -t server \"t\"";
+                tt = "ssh -t server \"tmux new -As main\"";
             };
             zshenv.content = /* bash */ ''
                 export EDITOR="nvim"
