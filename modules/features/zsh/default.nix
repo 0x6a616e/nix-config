@@ -20,14 +20,14 @@
             ];
             zshAliases = {
                 cp = "cp -i";
-                cpv = "rsync -ah --info=progress2";
                 grep = "grep --color=auto";
                 ls = "ls -lah --color=always --group-directories-first";
                 mkdir = "mkdir -p";
                 mv = "mv -i";
                 rm = "rm -I --preserve-root";
-                rt = "ssh -t server \"tmux new -As main\"";
+                rsync = "rsync -achPvz --info=progress2";
                 t = "tmux new -As main";
+                tt = "ssh -t server \"t\"";
             };
             zshenv.content = /* bash */ ''
                 export EDITOR="nvim"
