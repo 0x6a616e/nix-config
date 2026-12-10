@@ -97,9 +97,10 @@
             distributedBuilds = true;
             settings = {
                 auto-optimise-store = true;
+                builders-use-substitutes = true;
                 experimental-features = [ "nix-command" "flakes" ];
                 max-jobs = 0;
-                substituters = [
+                substituters = lib.mkForce [
                     "ssh-ng://builder"
                 ];
                 trusted-public-keys = [
