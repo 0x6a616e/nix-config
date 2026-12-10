@@ -25,7 +25,6 @@
                 ls = "ls -lah --color=always --group-directories-first";
                 mkdir = "mkdir -p";
                 mv = "mv -i";
-                nix-run-unfree = "NIXPKGS_ALLOW_UNFREE=1 nix run --impure";
                 rm = "rm -I --preserve-root";
                 rt = "ssh -t server \"tmux new -As main\"";
                 t = "tmux new -As main";
