@@ -98,6 +98,7 @@
             settings = {
                 auto-optimise-store = true;
                 experimental-features = [ "nix-command" "flakes" ];
+                max-jobs = 0;
                 substituters = [
                     "ssh-ng://builder"
                 ];
