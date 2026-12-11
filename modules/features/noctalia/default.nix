@@ -422,7 +422,10 @@
                         default.path = "${../../../assets/wallpaper.jpeg}";
                     };
                     weather.enabled = false;
-                    widget.workspaces.style = "minimal";
+                    widget = {
+                        session.actions.right = "session lock";
+                        workspaces.style = "minimal";
+                    };
                 };
                 constructFiles = {
                     configHome = {
