@@ -97,6 +97,12 @@
             '';
         };
         services = {
+            beszel.agent = {
+                enable = true;
+                environmentFile = config.sops.secrets."beszel-agent/env-file".path;
+                smartmon.enable = true;
+            };
+            beszel.hub.enable = true;
             openssh = {
                 enable = true;
                 openFirewall = true;
@@ -117,6 +123,7 @@
             defaultSopsFile = ../../secrets/secrets.yaml;
             age.keyFile = "/etc/sops/age/keys.txt";
             secrets = {
+                "beszel-agent/env-file" = { };
                 "nix-cache-priv-key" = { };
                 "tailscale/authKey" = { };
                 "users/jan/password" = { };
