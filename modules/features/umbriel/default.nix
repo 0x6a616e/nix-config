@@ -92,7 +92,10 @@
                         };
                         keyboard.options = "compose:ralt";
                         mouse.accel_profile = "flat";
-                        touchpad.natural_scroll = true;
+                        touchpad = {
+                            natural_scroll = true;
+                            tap = false;
+                        };
                         window_drag_toggle = "floating";
                     };
                     keybinds = {
