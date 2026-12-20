@@ -35,7 +35,7 @@
                 export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
             '';
             zshrc.content = /* bash */ ''
-                autoload -U compinit && compinit
+                autoload -Uz compinit && compinit
                 HISTSIZE="10000"
                 SAVEHIST="10000"
                 set_opts=(
@@ -48,6 +48,7 @@
                 done
                 unset opt set_opts
                 PS1="%m %0~ "$'\n'"~> ";
+                zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
                 source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
                 source <(${lib.getExe pkgs.fzf} --zsh)
                 eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"
