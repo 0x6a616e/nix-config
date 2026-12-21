@@ -99,8 +99,7 @@
                 auto-optimise-store = true;
                 builders-use-substitutes = true;
                 experimental-features = [ "nix-command" "flakes" ];
-                max-jobs = 0;
-                substituters = lib.mkForce [
+                substituters = [
                     "ssh-ng://builder"
                 ];
                 trusted-public-keys = [
