@@ -2,7 +2,6 @@
     flake.nixosModules.workstation = moduleWithSystem(
         { self', ... }: { config, pkgs, ... }: {
             imports = [
-                self.nixosModules.kitty
                 inputs.luciole.nixosModules.default
                 inputs.noctalia.nixosModules.default
                 inputs.umbriel.nixosModules.default
@@ -13,6 +12,7 @@
                 discord
                 firefox
                 gnome-text-editor
+                kitty
                 loupe
                 papers
                 pass
