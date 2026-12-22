@@ -85,19 +85,8 @@
             useDHCP = lib.mkDefault true;
         };
         nix = {
-            buildMachines = [{
-                hostName = "builder";
-                mandatoryFeatures = [ ];
-                maxJobs = 8;
-                protocol = "ssh-ng";
-                speedFactor = 1;
-                supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
-                system = "x86_64-linux";
-            }];
-            distributedBuilds = true;
             settings = {
                 auto-optimise-store = true;
-                builders-use-substitutes = true;
                 experimental-features = [ "nix-command" "flakes" ];
                 substituters = [
                     "ssh-ng://builder"
