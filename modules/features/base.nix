@@ -1,14 +1,13 @@
 { self, ... }: {
     flake.nixosModules.base = { pkgs, ... }: {
-        imports = with self.nixosModules; [
-            zsh
-        ];
         environment.systemPackages = with pkgs; [
+            fzf
             neovim
             ripgrep
             rom
             tmux
             tree-sitter
+            zoxide
         ];
         i18n = {
             defaultLocale = "en_US.UTF-8";
@@ -41,6 +40,11 @@
                 };
             };
             nh.enable = true;
+            zsh = {
+                enable = true;
+                autosuggestions.enable = true;
+                syntaxHighlighting.enable = true;
+            };
         };
         services.udisks2.enable = true;
         system.stateVersion = "25.05";

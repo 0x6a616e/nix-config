@@ -1,23 +1,10 @@
-{ inputs, moduleWithSystem, ... }: {
-    flake.nixosModules.zsh = moduleWithSystem({ self', ... }: {
-        nixpkgs.overlays = [
-            (_: _: {
-                zsh = self'.packages.zsh;
-            })
-        ];
-        programs.zsh = {
-            enable = true;
-            autosuggestions.enable = true;
-            syntaxHighlighting.enable = true;
+{ inputs, ... }: {
+    perSystem = { config, pkgs, ... }: {
+        overlayAttrs = {
+            inherit (config.packages) zsh;
         };
-    });
-    perSystem = { pkgs, ... }: {
         packages.zsh = inputs.wrappers.wrappers.zsh.wrap ({ lib, ... }: {
             inherit pkgs;
-            runtimePkgs = [
-                pkgs.fzf
-                pkgs.zoxide
-            ];
             zshAliases = {
                 cp = "cp -i";
                 grep = "grep --color=auto";
