@@ -1,12 +1,14 @@
 { self, ... }: {
     flake.nixosModules.base = { pkgs, ... }: {
         imports = with self.nixosModules; [
-            neovim
             tmux
             zsh
         ];
         environment.systemPackages = with pkgs; [
+            neovim
+            ripgrep
             rom
+            tree-sitter
         ];
         i18n = {
             defaultLocale = "en_US.UTF-8";
