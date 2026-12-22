@@ -243,7 +243,7 @@
                         fingerprint = false;
                         tint_intensity = 0.0;
                         transition = [ "fade" ];
-                        wallpaper = "${../../../assets/lockscreen.png}";
+                        wallpaper = "${./lockscreen.png}";
                     };
                     shell = {
                         corner_radius_scale = 0.0;
@@ -318,7 +318,7 @@
                     wallpaper = {
                         enabled = true;
                         fill_color = "#000000";
-                        default.path = "${../../../assets/wallpaper.jpeg}";
+                        default.path = "${./wallpaper.jpeg}";
                     };
                     weather.enabled = false;
                     widget = {
