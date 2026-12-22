@@ -1,11 +1,11 @@
 { inputs, moduleWithSystem, self, ... }: {
     flake.nixosModules.workstation = moduleWithSystem(
-        { self', ... }: { config, lib, pkgs, ... }: {
+        { self', ... }: { config, pkgs, ... }: {
             imports = [
                 self.nixosModules.kitty
-                self.nixosModules.umbriel
                 inputs.luciole.nixosModules.default
                 inputs.noctalia.nixosModules.default
+                inputs.umbriel.nixosModules.default
                 self.nixosModules.base
             ];
             environment.systemPackages = with pkgs; [
@@ -45,6 +45,12 @@
                     recommendedServices.enable = true;
                     package = self'.packages.noctalia.wrap {
                         settings = self.noctaliaSettings.${config.networking.hostName};
+                    };
+                };
+                umbriel = {
+                    enable = true;
+                    package = self'.packages.umbriel.wrap {
+                        settings = self.umbrielSettings.${config.networking.hostName};
                     };
                 };
             };
