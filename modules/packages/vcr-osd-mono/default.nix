@@ -2,7 +2,7 @@
     imports = [
         inputs.flake-parts.flakeModules.easyOverlay
     ];
-    perSystem = { pkgs, config, ... }: {
+    perSystem = { config, pkgs, ... }: {
         overlayAttrs = {
             inherit (config.packages) vcr-osd-mono;
         };
