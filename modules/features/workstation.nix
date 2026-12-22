@@ -31,10 +31,10 @@
                         serif = [ "DejaVu Serif" ];
                     };
                 };
-                packages = [
-                    pkgs.dejavu_fonts
-                    pkgs.nerd-fonts.jetbrains-mono
-                    pkgs.vcr-osd-mono
+                packages = with pkgs; [
+                    dejavu_fonts
+                    nerd-fonts.jetbrains-mono
+                    vcr-osd-mono
                 ];
             };
             programs = {
