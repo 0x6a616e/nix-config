@@ -1,10 +1,10 @@
-{ self, ... }: {
+{ inputs, self, ... }: {
     flake.nixosModules.workstation = { pkgs, ... }: {
-        imports = with self.nixosModules; [
-            kitty
-            luciole
-            noctalia
-            umbriel
+        imports = [
+            self.nixosModules.kitty
+            self.nixosModules.noctalia
+            self.nixosModules.umbriel
+            inputs.luciole.nixosModules.default
         ];
         environment.systemPackages = with pkgs; [
             adwaita-icon-theme
@@ -38,7 +38,10 @@
         nixpkgs.overlays = [
             self.overlays.default
         ];
-        programs.gnupg.agent.enable = true;
+        programs = {
+            gnupg.agent.enable = true;
+            luciole.enable = true;
+        };
         services = {
             displayManager.ly.enable = true;
             gvfs.enable = true;
