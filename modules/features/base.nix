@@ -1,13 +1,13 @@
 { self, ... }: {
     flake.nixosModules.base = { pkgs, ... }: {
         imports = with self.nixosModules; [
-            tmux
             zsh
         ];
         environment.systemPackages = with pkgs; [
             neovim
             ripgrep
             rom
+            tmux
             tree-sitter
         ];
         i18n = {
