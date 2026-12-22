@@ -1,7 +1,6 @@
 { self, ... }: {
     flake.nixosModules.workstation = { pkgs, ... }: {
         imports = with self.nixosModules; [
-            fonts
             kitty
             luciole
             noctalia
@@ -20,6 +19,24 @@
             showtime
             vlc
             wl-clipboard
+        ];
+        fonts = {
+            fontconfig = {
+                enable = true;
+                defaultFonts = {
+                    monospace = [ "JetBrainsMono Nerd Font" ];
+                    sansSerif = [ "DejaVu Sans" ];
+                    serif = [ "DejaVu Serif" ];
+                };
+            };
+            packages = [
+                pkgs.dejavu_fonts
+                pkgs.nerd-fonts.jetbrains-mono
+                pkgs.vcr-osd-mono
+            ];
+        };
+        nixpkgs.overlays = [
+            self.overlays.default
         ];
         programs.gnupg.agent.enable = true;
         services = {
