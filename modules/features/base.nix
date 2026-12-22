@@ -1,7 +1,6 @@
 { self, ... }: {
     flake.nixosModules.base = { pkgs, ... }: {
         imports = with self.nixosModules; [
-            git
             neovim
             tmux
             zsh
@@ -23,7 +22,21 @@
                 LC_TIME = "es_MX.UTF-8";
             };
         };
-        programs.nh.enable = true;
+        programs = {
+            git = {
+                enable = true;
+                config = {
+                    init = {
+                        defaultBranch = "main";
+                    };
+                    user = {
+                        name = "jan";
+                        email = "jan.reyes.contact@gmail.com";
+                    };
+                };
+            };
+            nh.enable = true;
+        };
         services.udisks2.enable = true;
         system.stateVersion = "25.05";
         time.timeZone = "America/Monterrey";
