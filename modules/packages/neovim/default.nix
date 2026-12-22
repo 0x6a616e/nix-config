@@ -2,18 +2,18 @@
     imports = [
         inputs.flake-parts.flakeModules.easyOverlay
     ];
-    perSystem = { config, pkgs, ... }: {
+    perSystem = { config, lib, pkgs, ... }: {
         overlayAttrs = {
             inherit (config.packages) neovim;
         };
         packages.neovim = (inputs.nvf.lib.neovimConfiguration {
             inherit pkgs;
             modules = [
-                self.nixosModules.neovimConfiguration
+                (self.neovimConfiguration { inherit lib; })
             ];
         }).neovim;
     };
-    flake.nixosModules.neovimConfiguration = { lib, ... }: {
+    flake.neovimConfiguration = { lib, ... }: {
         vim = {
             autocmds = [
                 {
