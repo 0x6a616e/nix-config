@@ -22,6 +22,9 @@
                 LC_TIME = "es_MX.UTF-8";
             };
         };
+        nixpkgs.overlays = [
+            self.overlays.default
+        ];
         programs = {
             git = {
                 enable = true;

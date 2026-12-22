@@ -5,6 +5,7 @@
             self.nixosModules.noctalia
             self.nixosModules.umbriel
             inputs.luciole.nixosModules.default
+            self.nixosModules.base
         ];
         environment.systemPackages = with pkgs; [
             adwaita-icon-theme
@@ -35,9 +36,6 @@
                 pkgs.vcr-osd-mono
             ];
         };
-        nixpkgs.overlays = [
-            self.overlays.default
-        ];
         programs = {
             gnupg.agent.enable = true;
             luciole.enable = true;
