@@ -26,12 +26,12 @@
                 };
                 env.NOCTALIA_CONFIG_HOME = config.constructFiles.configHome.path;
                 package = inputs'.noctalia.packages.default;
-                settings = self.noctaliaSettings.shared { inherit lib pkgs; };
+                settings = self.noctaliaSettings.shared;
             };
         });
     };
     flake.noctaliaSettings = {
-        shared = { lib, pkgs, ... }: {
+        shared = {
             accessibility = {
                 ui_scale = 1.1500000096857548;
             };
@@ -109,7 +109,7 @@
                         prefix = "pass";
                         glyph = "key";
                         global = false;
-                        exec = "${lib.getExe pkgs.pass} -c '{selection}'";
+                        exec = "pass -c '{selection}'";
                     };
                 };
                 panel = {

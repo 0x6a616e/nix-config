@@ -6,8 +6,8 @@
         packages.tmux = inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: {
             inherit pkgs;
             package = pkgs.tmux;
-            flags."-f" = config.constructFiles.configFile.path;
-            constructFiles.configFile = {
+            flags."-f" = config.constructFiles.generatedConfig.path;
+            constructFiles.generatedConfig = {
                 relPath = "tmux.conf";
                 content = let
                     session-manager = pkgs.writeShellApplication {

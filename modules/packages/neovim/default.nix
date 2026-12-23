@@ -9,11 +9,11 @@
         packages.neovim = (inputs.nvf.lib.neovimConfiguration {
             inherit pkgs;
             modules = [
-                (self.neovimConfiguration { inherit lib; })
+                (self.neovimSettings { inherit lib; })
             ];
         }).neovim;
     };
-    flake.neovimConfiguration = { lib, ... }: {
+    flake.neovimSettings = { lib }: {
         vim = {
             autocmds = [
                 {
