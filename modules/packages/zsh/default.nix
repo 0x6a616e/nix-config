@@ -11,6 +11,9 @@
                     relPath = "share/zsh/.zshenv";
                     content = ''
                         export EDITOR="nvim"
+                        export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+                        export ZSH_AUTOSUGGEST_STRATEGY="history completion"
+                        export ZSH_HIGHLIGHT_HIGHLIGHTERS="main"
                         export ZVM_LINE_INIT_MODE="n"
                         export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
                     '';
@@ -55,6 +58,8 @@
                         alias t='tmux new -As main'
                         alias tt='ssh -t server "tmux new -As main"'
                         # Plugins
+                        source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+                        source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
                         source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
                         source <(${lib.getExe pkgs.fzf} --zsh)
                         eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"

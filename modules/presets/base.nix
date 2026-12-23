@@ -40,11 +40,7 @@
                 };
             };
             nh.enable = true;
-            zsh = {
-                enable = true;
-                autosuggestions.enable = true;
-                syntaxHighlighting.enable = true;
-            };
+            zsh.enable = true;
         };
         services.udisks2.enable = true;
         system.stateVersion = "25.05";
