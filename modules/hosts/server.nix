@@ -138,12 +138,18 @@
         };
         users = {
             mutableUsers = false;
-            users.jan = {
-                isNormalUser = true;
-                description = "Jan";
-                extraGroups = [ "networkmanager" "wheel" ];
-                shell = pkgs.zsh;
-                hashedPasswordFile = config.sops.secrets."users/jan/password".path;
+            users = {
+                git = {
+                    isNormalUser = true;
+                    description = "Git";
+                };
+                jan = {
+                    isNormalUser = true;
+                    description = "Jan";
+                    extraGroups = [ "networkmanager" "wheel" ];
+                    shell = pkgs.zsh;
+                    hashedPasswordFile = config.sops.secrets."users/jan/password".path;
+                };
             };
         };
     };
