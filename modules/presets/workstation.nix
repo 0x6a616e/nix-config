@@ -9,10 +9,10 @@
             ];
             environment.systemPackages = with pkgs; [
                 adwaita-icon-theme
+                alacritty
                 discord
                 firefox
                 gnome-text-editor
-                kitty
                 loupe
                 papers
                 pass
