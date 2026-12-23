@@ -11,7 +11,7 @@
                     relPath = "share/zsh/.zshenv";
                     content = ''
                         export EDITOR="nvim"
-                        export ZVM_LINE_INIT_MODE="i"
+                        export ZVM_LINE_INIT_MODE="n"
                         export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
                     '';
                 };
@@ -41,7 +41,7 @@
                         done
                         unset opt set_opts
                         # Prompt
-                        PS1="%m %0~ "$'\n'"~> "
+                        PS1="%m %0~ "$'\n'"| "
                         # Completion
                         zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
                         # Aliases
@@ -61,11 +61,8 @@
                     '';
                 };
             };
-            envDefault.ZDOTDIR = builtins.dirOf config.constructFiles.zshenv.path;
-            passthru = {
-                shellPath = config.wrapperPaths.relPath;
-                ZDOTDIR = "${config.wrapper.${config.zdotFilesOutput}}/${config.zdotFilesDirname}";
-            };
+            env.ZDOTDIR = builtins.dirOf config.constructFiles.zshenv.path;
+            passthru.shellPath = config.wrapperPaths.relPath;
         });
     };
 }
