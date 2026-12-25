@@ -40,6 +40,7 @@
             };
             nixpkgs.overlays = [
                 self.overlays.alacritty
+                self.overlays.noctalia
             ];
             programs = {
                 gnupg.agent.enable = true;
@@ -47,7 +48,7 @@
                 noctalia = {
                     enable = true;
                     recommendedServices.enable = true;
-                    package = self'.packages.noctalia.wrap {
+                    package = pkgs.noctalia.wrap {
                         settings = self.noctaliaSettings.${config.networking.hostName};
                     };
                 };
