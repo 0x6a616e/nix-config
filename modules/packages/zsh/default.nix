@@ -20,7 +20,7 @@
                 if [[ -n "$PROJECT" ]]; then
                     mkdir "$PROJECTS_FOLDER$PROJECT" 2> /dev/null
                     tmux new -d -s "$PROJECT" -c "$PROJECTS_FOLDER$PROJECT/" 2> /dev/null
-                    tmux attach-session -t "$PROJECT" || tmux switch-client -t "$PROJECT"
+                    tmux attach-session -t "$PROJECT" 2> /dev/null || tmux switch-client -t "$PROJECT" 2> /dev/null
                 fi
             '';
         };
@@ -76,6 +76,7 @@
                         alias mv='mv -i'
                         alias rm='rm -I --preserve-root'
                         alias rsync='rsync -achPvz --info=progress2'
+                        alias lg="${lib.getExe pkgs.lazygit}"
                         alias t="${lib.getExe (self.project-manager pkgs)}"
                         # Plugins
                         source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
