@@ -13,7 +13,6 @@
                 discord
                 firefox
                 gnome-text-editor
-                lazygit
                 loupe
                 papers
                 pass

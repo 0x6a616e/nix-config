@@ -2,6 +2,7 @@
     flake.nixosModules.base = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
             fzf
+            lazygit
             neovim
             ripgrep
             rom
