@@ -44,6 +44,7 @@
                 self.overlays.vcr-osd-mono
             ];
             programs = {
+                direnv.enable = true;
                 gnupg.agent.enable = true;
                 luciole.enable = true;
                 noctalia = {
