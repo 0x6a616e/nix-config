@@ -30,6 +30,7 @@
             self.overlays.zsh
         ];
         programs = {
+            direnv.enable = true;
             git = {
                 enable = true;
                 config = {
