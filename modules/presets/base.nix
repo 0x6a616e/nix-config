@@ -26,6 +26,7 @@
         nixpkgs.overlays = [
             self.overlays.default
             self.overlays.neovim
+            self.overlays.tmux
         ];
         programs = {
             git = {
