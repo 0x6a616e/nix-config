@@ -1,9 +1,30 @@
-{ inputs, ... }: {
-    perSystem = { config, pkgs, ... }: {
-        overlayAttrs = {
-            inherit (config.packages) zsh;
+{ inputs, self, ... }: {
+    flake = {
+        overlays.zsh = _final: prev: {
+            zsh = self.zshWrapper prev;
         };
-        packages.zsh = inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: {
+        project-manager = pkgs: pkgs.writeShellApplication {
+            name = "project-manager";
+            runtimeInputs = with pkgs; [
+                fd
+                fzf
+                tmux
+            ];
+            bashOptions = [
+                "nounset"
+                "pipefail"
+            ];
+            text = ''
+                PROJECTS_FOLDER=$HOME/Projects/
+                PROJECT=$(fd -t d -d 1 -C "$PROJECTS_FOLDER" --format "{.}" | fzf --tmux --print-query | tail -n 1)
+                if [[ -n "$PROJECT" ]]; then
+                    mkdir "$PROJECTS_FOLDER$PROJECT" 2> /dev/null
+                    tmux new -d -s "$PROJECT" -c "$PROJECTS_FOLDER$PROJECT/" 2> /dev/null
+                    tmux attach-session -t "$PROJECT" || tmux switch-client -t "$PROJECT"
+                fi
+            '';
+        };
+        zshWrapper = pkgs: inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: {
             inherit pkgs;
             package = pkgs.zsh;
             constructFiles = {
@@ -12,7 +33,7 @@
                     content = ''
                         export EDITOR="nvim"
                         export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
-                        export ZSH_AUTOSUGGEST_STRATEGY="history completion"
+                        export ZSH_AUTOSUGGEST_STRATEGY="history"
                         export ZSH_HIGHLIGHT_HIGHLIGHTERS="main"
                         export ZVM_LINE_INIT_MODE="n"
                         export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
@@ -55,8 +76,7 @@
                         alias mv='mv -i'
                         alias rm='rm -I --preserve-root'
                         alias rsync='rsync -achPvz --info=progress2'
-                        alias t='tmux new -As main'
-                        alias tt='ssh -t server "tmux new -As main"'
+                        alias t="${lib.getExe (self.project-manager pkgs)}"
                         # Plugins
                         source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
                         source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
