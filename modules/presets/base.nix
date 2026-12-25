@@ -25,6 +25,7 @@
         };
         nixpkgs.overlays = [
             self.overlays.default
+            self.overlays.neovim
         ];
         programs = {
             git = {
