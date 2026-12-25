@@ -38,6 +38,9 @@
                     vcr-osd-mono
                 ];
             };
+            nixpkgs.overlays = [
+                self.overlays.alacritty
+            ];
             programs = {
                 gnupg.agent.enable = true;
                 luciole.enable = true;

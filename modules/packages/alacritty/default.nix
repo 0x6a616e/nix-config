@@ -1,9 +1,9 @@
-{ inputs, ... }: {
-    perSystem = { config, pkgs, ... }: {
-        overlayAttrs = {
-            inherit (config.packages) alacritty;
+{ inputs, self, ... }: {
+    flake = {
+        overlays.alacritty = _final: prev: {
+            alacritty = self.alacrittyWrapper prev;
         };
-        packages.alacritty = inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: let
+        alacrittyWrapper = pkgs: inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: let
             tomlFormat = pkgs.formats.toml { };
         in {
             options = {
