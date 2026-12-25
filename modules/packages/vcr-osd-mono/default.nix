@@ -1,12 +1,6 @@
-{ inputs, ... }: {
-    imports = [
-        inputs.flake-parts.flakeModules.easyOverlay
-    ];
-    perSystem = { config, pkgs, ... }: {
-        overlayAttrs = {
-            inherit (config.packages) vcr-osd-mono;
-        };
-        packages.vcr-osd-mono = pkgs.stdenvNoCC.mkDerivation {
+{
+    flake.overlays.vcr-osd-mono = _final: prev: {
+        vcr-osd-mono = prev.stdenvNoCC.mkDerivation {
             pname = "VCR-OSD-Mono";
             version = "1.0";
             src = ./VCR_OSD_MONO_1.001.ttf;

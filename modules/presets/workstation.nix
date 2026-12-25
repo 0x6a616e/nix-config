@@ -41,6 +41,7 @@
             nixpkgs.overlays = [
                 self.overlays.alacritty
                 self.overlays.noctalia
+                self.overlays.vcr-osd-mono
             ];
             programs = {
                 gnupg.agent.enable = true;
