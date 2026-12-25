@@ -40,6 +40,7 @@
             };
             nixpkgs.overlays = [
                 self.overlays.alacritty
+                self.overlays.umbriel
                 self.overlays.noctalia
                 self.overlays.vcr-osd-mono
             ];
@@ -55,7 +56,7 @@
                 };
                 umbriel = {
                     enable = true;
-                    package = self'.packages.umbriel.wrap {
+                    package = pkgs.umbriel.wrap {
                         settings = self.umbrielSettings.${config.networking.hostName};
                     };
                 };

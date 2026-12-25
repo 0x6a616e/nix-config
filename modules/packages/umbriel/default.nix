@@ -1,6 +1,9 @@
 { inputs, self, ... }: {
-    perSystem = { inputs', pkgs, ... }: {
-        packages.umbriel = inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: let
+    flake = {
+        overlays.umbriel = _final: prev: {
+            umbriel = self.umbrielWrapper prev;
+        };
+        umbrielWrapper = pkgs: inputs.wrappers.lib.wrapPackage ({ config, lib, ... }: let
             tomlFormat = pkgs.formats.toml { };
         in {
             options = {
@@ -8,7 +11,7 @@
             };
             config = {
                 inherit pkgs;
-                package = inputs'.umbriel.packages.default;
+                package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
                 constructFiles = {
                     generatedConfig = {
                         content = let
@@ -18,7 +21,7 @@
                     };
                 };
                 drv.postInstall = ''
-                    stock="${inputs'.umbriel.packages.default}"
+                    stock="${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}"
                     copy_and_patch() {
                         file="$1"
                         if [ -L "$file" ]; then
@@ -35,98 +38,98 @@
                     copy_and_patch "$out/bin/start-umbriel"
                     copy_and_patch "$out/share/systemd/user/umbriel.service"
                 '';
-                flags."-c" = "${config.constructFiles.generatedConfig.path}";
+                flags."-c" = config.constructFiles.generatedConfig.path;
                 passthru.providedSessions = config.package.providedSessions;
                 settings = self.umbrielSettings.shared { inherit lib pkgs; };
             };
         });
-    };
-    flake.umbrielSettings = {
-        shared = { lib, pkgs }: {
-            appearance = {
-                border_width = 3;
-                corner_radius = 0;
-            };
-            colors = {
-                border.focused = "#FFFFFF";
-                overview.badge = "#FFFFFF";
-            };
-            general = {
-                autostart = [ "noctalia" ];
-                show_cheatsheet = false;
-            };
-            input = {
-                cursor = {
-                    hide_when_typing = true;
-                    theme = "BreezeX-RosePine-Linux";
-                    size = 40;
+        umbrielSettings = {
+            shared = { lib, pkgs }: {
+                appearance = {
+                    border_width = 3;
+                    corner_radius = 0;
                 };
-                keyboard.options = "compose:ralt";
-                mouse.accel_profile = "flat";
-                touchpad = {
-                    natural_scroll = true;
-                    tap = false;
+                colors = {
+                    border.focused = "#FFFFFF";
+                    overview.badge = "#FFFFFF";
                 };
-                window_drag_toggle = "floating";
-            };
-            keybinds = {
-                "Mod+Shift+bracketleft" = "window-cycle-primary-extent-back";
-                "Mod+Shift+bracketright" = "window-cycle-primary-extent";
-                "Mod+K" = "window-focus-or-workspace-up";
-                "Mod+J" = "window-focus-or-workspace-down";
-                "Mod+Shift+K" = "window-move-or-workspace-up";
-                "Mod+Shift+J" = "window-move-or-workspace-down";
-                "Mod+H" = "window-focus-left";
-                "Mod+L" = "window-focus-right";
-                "Mod+Shift+H" = "column-move-left";
-                "Mod+Shift+L" = "column-move-right";
-                "Mod+Shift+Alt+H" = "window-consume-or-expel-left";
-                "Mod+Shift+Alt+L" = "window-consume-or-expel-right";
-                "Mod+T" = "column-toggle-tabbed";
-                "Mod+F" = "window-toggle-fullscreen";
-                "Mod+Tab" = "overview-toggle";
-                "Mod+Grave" = "spawn noctalia msg panel-toggle control-center";
-                "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
-                "Print" = "spawn noctalia msg screenshot-annotate";
-                "XF86AudioRaiseVolume" = "spawn noctalia msg volume-up";
-                "XF86AudioLowerVolume" = "spawn noctalia msg volume-down";
-                "XF86AudioMute" = "spawn noctalia msg volume-mute";
-                "XF86AudioPlay" = "spawn ${lib.getExe pkgs.playerctl} play-pause";
-                "XF86AudioMicMute" = "spawn noctalia msg mic-mute";
-                "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
-                "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
-                "XF86NotificationCenter" = "spawn noctalia msg panel-toggle control-center notifications";
-            };
-            layout = {
-                mode = "scrolling";
-                extent_presets = [ (1. / 3.) (1. / 2.) (2. / 3.) 1. ];
-                scrolling = {
-                    center_focused = "on_overflow";
-                    default_extent_fraction = 1.;
+                general = {
+                    autostart = [ "noctalia" ];
+                    show_cheatsheet = false;
                 };
-            };
-        };
-        desktop = {
-            output = {
-                DP-1 = {
-                    focus_at_startup = true;
-                    mode = "2560x1440@240.002";
-                    position = [ 0 0 ];
-                    layout.scrolling.default_extent_fraction = 2. / 3.;
+                input = {
+                    cursor = {
+                        hide_when_typing = true;
+                        theme = "BreezeX-RosePine-Linux";
+                        size = 40;
+                    };
+                    keyboard.options = "compose:ralt";
+                    mouse.accel_profile = "flat";
+                    touchpad = {
+                        natural_scroll = true;
+                        tap = false;
+                    };
+                    window_drag_toggle = "floating";
                 };
-                DP-2 = {
-                    mode = "1920x1080@239.998";
-                    transform = "90";
-                    position = [ 2560 0 ];
+                keybinds = {
+                    "Mod+Shift+bracketleft" = "window-cycle-primary-extent-back";
+                    "Mod+Shift+bracketright" = "window-cycle-primary-extent";
+                    "Mod+K" = "window-focus-or-workspace-up";
+                    "Mod+J" = "window-focus-or-workspace-down";
+                    "Mod+Shift+K" = "window-move-or-workspace-up";
+                    "Mod+Shift+J" = "window-move-or-workspace-down";
+                    "Mod+H" = "window-focus-left";
+                    "Mod+L" = "window-focus-right";
+                    "Mod+Shift+H" = "column-move-left";
+                    "Mod+Shift+L" = "column-move-right";
+                    "Mod+Shift+Alt+H" = "window-consume-or-expel-left";
+                    "Mod+Shift+Alt+L" = "window-consume-or-expel-right";
+                    "Mod+T" = "column-toggle-tabbed";
+                    "Mod+F" = "window-toggle-fullscreen";
+                    "Mod+Tab" = "overview-toggle";
+                    "Mod+Grave" = "spawn noctalia msg panel-toggle control-center";
+                    "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
+                    "Print" = "spawn noctalia msg screenshot-annotate";
+                    "XF86AudioRaiseVolume" = "spawn noctalia msg volume-up";
+                    "XF86AudioLowerVolume" = "spawn noctalia msg volume-down";
+                    "XF86AudioMute" = "spawn noctalia msg volume-mute";
+                    "XF86AudioPlay" = "spawn ${lib.getExe pkgs.playerctl} play-pause";
+                    "XF86AudioMicMute" = "spawn noctalia msg mic-mute";
+                    "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
+                    "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
+                    "XF86NotificationCenter" = "spawn noctalia msg panel-toggle control-center notifications";
+                };
+                layout = {
+                    mode = "scrolling";
+                    extent_presets = [ (1. / 3.) (1. / 2.) (2. / 3.) 1. ];
+                    scrolling = {
+                        center_focused = "on_overflow";
+                        default_extent_fraction = 1.;
+                    };
                 };
             };
-        };
-        laptop = {
-            output = {
-                eDP-1 = {
-                    focus_at_startup = true;
-                    mode = "1920x1080@60.020000";
-                    position = [ 0 0 ];
+            desktop = {
+                output = {
+                    DP-1 = {
+                        focus_at_startup = true;
+                        mode = "2560x1440@240.002";
+                        position = [ 0 0 ];
+                        layout.scrolling.default_extent_fraction = 2. / 3.;
+                    };
+                    DP-2 = {
+                        mode = "1920x1080@239.998";
+                        transform = "90";
+                        position = [ 2560 0 ];
+                    };
+                };
+            };
+            laptop = {
+                output = {
+                    eDP-1 = {
+                        focus_at_startup = true;
+                        mode = "1920x1080@60.020000";
+                        position = [ 0 0 ];
+                    };
                 };
             };
         };
