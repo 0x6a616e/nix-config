@@ -1,8 +1,9 @@
 { inputs, self, ... }: {
-    flake.nixosModules.defaultConfiguration = { config, pkgs, ... }: {
+    flake.nixosModules.defaultConfiguration = { config, lib, pkgs, ... }: {
         imports = [
             inputs.luciole.nixosModules.default
             inputs.noctalia.nixosModules.default
+            inputs.sops-nix.nixosModules.sops
             inputs.umbriel.nixosModules.default
         ];
         environment.systemPackages = with pkgs; [
@@ -43,6 +44,10 @@
                 vcr-osd-mono
             ];
         };
+        hardware.graphics = {
+            enable = true;
+            enable32Bit = true;
+        };
         i18n = {
             defaultLocale = "en_US.UTF-8";
             extraLocaleSettings = {
@@ -57,15 +62,28 @@
                 LC_TIME = "es_MX.UTF-8";
             };
         };
-        nixpkgs.overlays = with self.overlays; [
-            alacritty
-            neovim
-            noctalia
-            tmux
-            umbriel
-            vcr-osd-mono
-            zsh
-        ];
+        networking = {
+            networkmanager.enable = true;
+            useDHCP = lib.mkDefault true;
+        };
+        nix = {
+            settings = {
+                auto-optimise-store = true;
+                experimental-features = [ "nix-command" "flakes" ];
+            };
+        };
+        nixpkgs = {
+            config.allowUnfree = true;
+            overlays = with self.overlays; [
+                alacritty
+                neovim
+                noctalia
+                tmux
+                umbriel
+                vcr-osd-mono
+                zsh
+            ];
+        };
         programs = {
             direnv.enable = true;
             git = {
@@ -96,6 +114,12 @@
             };
             zsh.enable = true;
         };
+        security = {
+            rtkit.enable = true;
+            sudo.extraConfig = ''
+                Defaults pwfeedback
+            '';
+        };
         services = {
             displayManager.ly.enable = true;
             gvfs.enable = true;
@@ -108,10 +132,33 @@
                 pulse.enable = true;
             };
             power-profiles-daemon.enable = true;
+            tailscale = {
+                enable = true;
+                authKeyFile = config.sops.secrets."tailscale/authKey".path;
+            };
             udisks2.enable = true;
             upower.enable = true;
         };
+        sops = {
+            defaultSopsFile = ../../secrets/secrets.yaml;
+            age.keyFile = "/etc/sops/age/keys.txt";
+            secrets = {
+                "tailscale/authKey" = { };
+                "users/jan/password" = { };
+                "users/jan/password".neededForUsers = true;
+            };
+        };
         system.stateVersion = "25.05";
         time.timeZone = "America/Monterrey";
+        users = {
+            mutableUsers = false;
+            users.jan = {
+                isNormalUser = true;
+                description = "Jan";
+                extraGroups = [ "networkmanager" "wheel" ];
+                shell = pkgs.zsh;
+                hashedPasswordFile = config.sops.secrets."users/jan/password".path;
+            };
+        };
     };
 }

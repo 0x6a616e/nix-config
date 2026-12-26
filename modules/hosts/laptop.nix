@@ -3,7 +3,6 @@
         imports = [
             (modulesPath + "/installer/scan/not-detected.nix")
             inputs.disko.nixosModules.disko
-            inputs.sops-nix.nixosModules.sops
             self.nixosModules.defaultConfiguration
         ];
         boot = {
@@ -97,33 +96,12 @@
         hardware = {
             bluetooth.enable = true;
             cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-            graphics = {
-                enable = true;
-                enable32Bit = true;
-            };
         };
         networking = {
             hostName = "laptop";
             hostId = "bb89ad8f";
-            networkmanager.enable = true;
-            useDHCP = lib.mkDefault true;
         };
-        nix = {
-            settings = {
-                auto-optimise-store = true;
-                experimental-features = [ "nix-command" "flakes" ];
-            };
-        };
-        nixpkgs = {
-            config.allowUnfree = true;
-            hostPlatform = lib.mkDefault "x86_64-linux";
-        };
-        security = {
-            rtkit.enable = true;
-            sudo.extraConfig = ''
-                Defaults pwfeedback
-            '';
-        };
+        nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
         services = {
             kanata = {
                 enable = true;
@@ -161,10 +139,6 @@
                 HandleLidSwitch = "sleep";
                 HandleLidSwitchExternalPower = "sleep";
             };
-            tailscale = {
-                enable = true;
-                authKeyFile = config.sops.secrets."tailscale/authKey".path;
-            };
             xserver = {
                 enable = true;
                 videoDrivers = [ "amdgpu" ];
@@ -174,25 +148,6 @@
                 };
             };
         };
-        sops = {
-            defaultSopsFile = ../../secrets/secrets.yaml;
-            age.keyFile = "/etc/sops/age/keys.txt";
-            secrets = {
-                "tailscale/authKey" = { };
-                "users/jan/password" = { };
-                "users/jan/password".neededForUsers = true;
-            };
-        };
         systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
-        users = {
-            mutableUsers = false;
-            users.jan = {
-                isNormalUser = true;
-                description = "Jan";
-                extraGroups = [ "networkmanager" "wheel" ];
-                shell = pkgs.zsh;
-                hashedPasswordFile = config.sops.secrets."users/jan/password".path;
-            };
-        };
     };
 }
