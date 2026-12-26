@@ -4,7 +4,7 @@
             (modulesPath + "/installer/scan/not-detected.nix")
             inputs.disko.nixosModules.disko
             inputs.sops-nix.nixosModules.sops
-            self.nixosModules.workstation
+            self.nixosModules.defaultConfiguration
         ];
         boot = {
             extraModulePackages = [ ];
