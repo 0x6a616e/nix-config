@@ -135,6 +135,7 @@
                 enableExtraDiagnostics = true;
                 enableFormat = true;
                 enableTreesitter = true;
+                asciidoc.enable = true;
                 bash.enable = true;
                 clang.enable = true;
                 go.enable = true;
