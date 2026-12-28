@@ -2,8 +2,8 @@
     flake.nixosModules.defaultConfiguration = { config, lib, pkgs, ... }: {
         imports = [
             inputs.luciole.nixosModules.default
-            inputs.noctalia.nixosModules.default
             inputs.sops-nix.nixosModules.sops
+            self.nixosModules.noctalia
             inputs.umbriel.nixosModules.default
         ];
         environment.systemPackages = with pkgs; [
@@ -79,7 +79,6 @@
             overlays = with self.overlays; [
                 alacritty
                 neovim
-                noctalia
                 tmux
                 umbriel
                 vcr-osd-mono
@@ -101,13 +100,6 @@
             gnupg.agent.enable = true;
             luciole.enable = true;
             nh.enable = true;
-            noctalia = {
-                enable = true;
-                recommendedServices.enable = true;
-                package = pkgs.noctalia.wrap {
-                    settings = self.noctaliaSettings.${config.networking.hostName};
-                };
-            };
             umbriel = {
                 enable = true;
                 package = pkgs.umbriel.wrap {
