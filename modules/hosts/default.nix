@@ -4,7 +4,7 @@
             inputs.luciole.nixosModules.default
             inputs.sops-nix.nixosModules.sops
             self.nixosModules.noctalia
-            inputs.umbriel.nixosModules.default
+            self.nixosModules.umbriel
         ];
         environment.systemPackages = with pkgs; [
             adwaita-icon-theme
@@ -80,7 +80,6 @@
                 alacritty
                 neovim
                 tmux
-                umbriel
                 vcr-osd-mono
                 zsh
             ];
@@ -100,12 +99,6 @@
             gnupg.agent.enable = true;
             luciole.enable = true;
             nh.enable = true;
-            umbriel = {
-                enable = true;
-                package = pkgs.umbriel.wrap {
-                    settings = self.umbrielSettings.${config.networking.hostName};
-                };
-            };
             zsh.enable = true;
         };
         security = {
