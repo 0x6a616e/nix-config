@@ -72,6 +72,7 @@
                     mode = "2560x1440@240.002";
                     position = [ 0 0 ];
                     layout.scrolling.default_extent_fraction = 2. / 3.;
+                    hdr = "on";
                 };
                 DP-2 = {
                     mode = "1920x1080@239.998";
