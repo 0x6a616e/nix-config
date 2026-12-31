@@ -20,6 +20,7 @@
         };
         disko.devices.disk.main = {
             type = "disk";
+            device = "/dev/disk/by-id/nvme-KINGSTON_SNV2S1000G_50026B768684BF89";
             content = {
                 type = "gpt";
                 partitions = {
