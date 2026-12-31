@@ -24,7 +24,7 @@
         };
         disko.devices.disk.main = {
             type = "disk";
-            device = "/dev/disk/by-id/nvme-SAMSUNG_MZVL21T0HCLR-00BH1_S641NF0X437278";
+            device = "/dev/disk/by-id/nvme-SAMSUNG_MZVL81T0HFLB-00BLL_S7XKNF0Y607708";
             content = {
                 type = "gpt";
                 partitions = {
@@ -32,7 +32,7 @@
                         priority = 1;
                         name = "ESP";
                         start = "1M";
-                        size = "4G";
+                        size = "1G";
                         type = "EF00";
                         content = {
                             type = "filesystem";
@@ -41,28 +41,41 @@
                             mountOptions = [ "umask=0077" ];
                         };
                     };
-                    swap = {
-                        size = "32G";
-                        content = {
-                            type = "swap";
-                            discardPolicy = "both";
-                        };
-                    };
-                    root = {
+                    luks = {
                         size = "100%";
                         content = {
-                            type = "btrfs";
-                            extraArgs = [ "-f" ];
-                            subvolumes = {
-                                "/rootfs" = {
-                                    mountpoint = "/";
-                                };
-                                "/nix" = {
-                                    mountOptions = [
-                                        "compress=zstd"
-                                        "noatime"
-                                    ];
-                                    mountpoint = "/nix";
+                            type = "luks";
+                            name = "crypted";
+                            settings.allowDiscards = true;
+                            content = {
+                                type = "btrfs";
+                                extraArgs = [ "-f" ];
+                                subvolumes = {
+                                    "/root" = {
+                                        mountpoint = "/";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
+                                    };
+                                    "/home" = {
+                                        mountpoint = "/home";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
+                                    };
+                                    "/nix" = {
+                                        mountpoint = "/nix";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
+                                    };
+                                    "/swap" = {
+                                        mountpoint = "/.swapvol";
+                                        swap.swapfile.size = "64G";
+                                    };
                                 };
                             };
                         };
