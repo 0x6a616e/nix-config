@@ -10,20 +10,6 @@
             initrd = {
                 availableKernelModules = [ "nvme" "ehci_pci" "xhci_pci_renesas" "xhci_pci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
                 kernelModules = [ ];
-                # systemd = {
-                #     initrdBin = [ pkgs.parted ];
-                #     services.partprobe-gpt = {
-                #         description = "partprobe the luks-crypted device";
-                #         wantedBy = [ "initrd.target" ];
-                #         after = [ "cryptsetup.target" ];
-                #         before = [ "local-fs-pre.target" ];
-                #         unitConfig.DefaultDependencies = false;
-                #         serviceConfig.Type = "oneshot";
-                #         script = ''
-                #             partprobe /dev/mapper/crypted
-                #         '';
-                #     };
-                # };
             };
             kernelModules = [ "kvm-amd" ];
             kernelPackages = pkgs.linuxPackages_latest;
@@ -34,7 +20,6 @@
         };
         disko.devices.disk.main = {
             type = "disk";
-            device = "/dev/disk/by-id/nvme-KINGSTON_SNV2S1000G_50026B768684BF89";
             content = {
                 type = "gpt";
                 partitions = {
