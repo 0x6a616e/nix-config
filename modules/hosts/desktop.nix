@@ -16,7 +16,10 @@
             loader = {
                 efi.canTouchEfiVariables = true;
                 timeout = 30;
-                systemd-boot.enable = true;
+                systemd-boot = {
+                    enable = true;
+                    bootCounting.enable = true;
+                };
             };
         };
         disko.devices.disk.main = {

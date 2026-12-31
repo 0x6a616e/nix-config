@@ -15,7 +15,10 @@
             kernelPackages = pkgs.linuxPackages_latest;
             loader = {
                 efi.canTouchEfiVariables = true;
-                systemd-boot.enable = true;
+                systemd-boot = {
+                    enable = true;
+                    bootCounting.enable = true;
+                };
             };
         };
         disko.devices.disk.main = {
