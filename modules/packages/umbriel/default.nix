@@ -51,10 +51,6 @@
                 "XF86AudioLowerVolume" = "spawn noctalia msg volume-down";
                 "XF86AudioMute" = "spawn noctalia msg volume-mute";
                 "XF86AudioPlay" = "spawn ${lib.getExe pkgs.playerctl} play-pause";
-                "XF86AudioMicMute" = "spawn noctalia msg mic-mute";
-                "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
-                "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
-                "XF86NotificationCenter" = "spawn noctalia msg panel-toggle control-center notifications";
             };
             layout = {
                 mode = "scrolling";
@@ -66,6 +62,15 @@
             };
         };
         desktop = {
+            keybinds = {
+                "Mod+Ctrl+2" = "output-toggle DP-2";
+                "Mod+1" = "output-focus-left";
+                "Mod+2" = "output-focus-right";
+                "Mod+Shift+1" = "window-move-to-output-left";
+                "Mod+Shift+2" = "window-move-to-output-right";
+                "Mod+Shift+Alt+1" = "column-move-to-output-left";
+                "Mod+Shift+Alt+2" = "column-move-to-output-right";
+            };
             output = {
                 DP-1 = {
                     focus_at_startup = true;
@@ -81,17 +86,14 @@
                     position = [ 2560 0 ];
                 };
             };
-            keybinds = {
-                "Mod+Ctrl+2" = "output-toggle DP-2";
-                "Mod+1" = "output-focus-left";
-                "Mod+2" = "output-focus-right";
-                "Mod+Shift+1" = "window-move-to-output-left";
-                "Mod+Shift+2" = "window-move-to-output-right";
-                "Mod+Shift+Alt+1" = "column-move-to-output-left";
-                "Mod+Shift+Alt+2" = "column-move-to-output-right";
-            };
         };
         laptop = {
+            keybinds = {
+                "XF86AudioMicMute" = "spawn noctalia msg mic-mute";
+                "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
+                "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
+                "XF86NotificationCenter" = "spawn noctalia msg panel-toggle control-center notifications";
+            };
             output = {
                 eDP-1 = {
                     focus_at_startup = true;
