@@ -10,20 +10,20 @@
             initrd = {
                 availableKernelModules = [ "nvme" "ehci_pci" "xhci_pci_renesas" "xhci_pci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
                 kernelModules = [ ];
-                systemd = {
-                    initrdBin = [ pkgs.parted ];
-                    services.partprobe-gpt = {
-                        description = "partprobe the luks-crypted device";
-                        wantedBy = [ "initrd.target" ];
-                        after = [ "cryptsetup.target" ];
-                        before = [ "local-fs-pre.target" ];
-                        unitConfig.DefaultDependencies = false;
-                        serviceConfig.Type = "oneshot";
-                        script = ''
-                            partprobe /dev/mapper/crypted
-                        '';
-                    };
-                };
+                # systemd = {
+                #     initrdBin = [ pkgs.parted ];
+                #     services.partprobe-gpt = {
+                #         description = "partprobe the luks-crypted device";
+                #         wantedBy = [ "initrd.target" ];
+                #         after = [ "cryptsetup.target" ];
+                #         before = [ "local-fs-pre.target" ];
+                #         unitConfig.DefaultDependencies = false;
+                #         serviceConfig.Type = "oneshot";
+                #         script = ''
+                #             partprobe /dev/mapper/crypted
+                #         '';
+                #     };
+                # };
             };
             kernelModules = [ "kvm-amd" ];
             kernelPackages = pkgs.linuxPackages_latest;
@@ -58,33 +58,33 @@
                             name = "crypted";
                             settings.allowDiscards = true;
                             content = {
-                                type = "gpt";
-                                partitions = {
-                                    root = {
-                                        size = "100%";
-                                        content = {
-                                            type = "btrfs";
-                                            extraArgs = [ "-f" ];
-                                            subvolumes = {
-                                                "/rootfs" = {
-                                                    mountpoint = "/";
-                                                };
-                                                "/nix" = {
-                                                    mountOptions = [
-                                                        "compress=zstd"
-                                                        "noatime"
-                                                    ];
-                                                    mountpoint = "/nix";
-                                                };
-                                            };
-                                        };
+                                type = "btrfs";
+                                extraArgs = [ "-f" ];
+                                subvolumes = {
+                                    "/root" = {
+                                        mountpoint = "/";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
                                     };
-                                    swap = {
-                                        size = "32G";
-                                        content = {
-                                            type = "swap";
-                                            discardPolicy = "both";
-                                        };
+                                    "/home" = {
+                                        mountpoint = "/home";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
+                                    };
+                                    "/nix" = {
+                                        mountpoint = "/nix";
+                                        mountOptions = [
+                                            "compress=zstd"
+                                            "noatime"
+                                        ];
+                                    };
+                                    "/swap" = {
+                                        mountpoint = "/.swapvol";
+                                        swap.swapfile.size = "32G";
                                     };
                                 };
                             };
