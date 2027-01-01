@@ -90,31 +90,36 @@
                     show_shortcuts = false;
                     actions = [
                         {
+                            action = "command";
+                            command = "systemctl hibernate";
+                            countdown_seconds = 0.0;
+                            enabled = true;
+                            glyph = "hibernate";
+                            label = "hibernate";
+                            variant = "default";
+                        }
+                        {
                             action = "lock";
                             countdown_seconds = 0.0;
                             enabled = true;
-                            shortcut = "1";
                             variant = "default";
                         }
                         {
                             action = "logout";
                             countdown_seconds = 0.0;
                             enabled = true;
-                            shortcut = "2";
                             variant = "default";
                         }
                         {
                             action = "reboot";
                             countdown_seconds = 0.0;
                             enabled = true;
-                            shortcut = "3";
                             variant = "default";
                         }
                         {
                             action = "shutdown";
                             countdown_seconds = 0.0;
                             enabled = true;
-                            shortcut = "4";
                             variant = "destructive";
                         }
                     ];
